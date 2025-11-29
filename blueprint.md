@@ -1,53 +1,80 @@
-# Blueprint: Aplikasi Kalkulator Modern
+# Blueprint: Aplikasi Kalkulator Flutter
 
-## Ikhtisar
+Ini adalah dokumen hidup yang menguraikan arsitektur, fitur, dan keputusan desain untuk aplikasi Kalkulator Flutter yang dibuat dengan bantuan AI.
 
-Membuat aplikasi kalkulator canggih lintas platform (seluler dan web) menggunakan Flutter. Aplikasi ini akan memiliki antarmuka pengguna yang bersih, modern, dan intuitif yang terinspirasi oleh perpaduan antara filosofi desain Apple (minimalis, font yang jelas, penekanan pada pengalaman pengguna) dan Linux modern (efisiensi, fungsionalitas, dan estetika yang ramping).
+## 1. Ikhtisar Proyek
 
-## Fitur Fungsional
+**Tujuan:** Membuat aplikasi kalkulator yang fungsional, modern, dan dibuat dengan baik untuk Android, iOS, dan Web menggunakan Flutter. Aplikasi ini akan menampilkan arsitektur yang bersih, UI yang responsif, dan praktik kode modern.
 
-1.  **Operasi Dasar**: Penjumlahan, pengurangan, perkalian, pembagian.
-2.  **Operasi Lanjutan**:
-    *   Fungsi trigonometri (sin, cos, tan).
-    *   Logaritma (log).
-    *   Akar kuadrat (sqrt).
-    *   Tanda kurung untuk pengelompokan ekspresi.
-3.  **Fungsi Utilitas**:
-    *   **C**: Hapus semua input saat ini.
-    *   **⌫**: Hapus karakter terakhir (backspace).
-    *   **%**: Persentase.
-    *   **+/-**: Mengubah tanda angka saat ini.
-4.  **Evaluasi Ekspresi**: Tombol "=" untuk menghitung hasil dari ekspresi yang dimasukkan.
+**Tumpukan Teknologi:**
+- **Framework:** Flutter
+- **Bahasa:** Dart
+- **Manajemen State:** Provider
+- **Dependensi Utama:**
+  - `google_fonts`: Untuk tipografi kustom.
+  - `provider`: Untuk manajemen state tema.
+  - `math_expressions`: Untuk mengevaluasi ekspresi matematika string.
 
-## Desain & Antarmuka Pengguna (UI)
+## 2. Arsitektur Aplikasi
 
-1.  **Tema**: Tema gelap (dark mode) secara default untuk tampilan yang ramping dan profesional, yang nyaman di mata.
-2.  **Tata Letak**:
-    *   Tata letak berbasis grid yang responsif yang beradaptasi dengan baik di berbagai ukuran layar (ponsel dan web).
-    *   Area tampilan di bagian atas untuk menunjukkan ekspresi saat ini dan hasil perhitungan. Teks akan rata kanan.
-3.  **Tipografi**:
-    *   Menggunakan paket `google_fonts` untuk font yang bersih dan modern (misalnya, 'Roboto' atau 'Lato') untuk keterbacaan yang sangat baik.
-    *   Ukuran font yang berbeda untuk area tampilan dan tombol untuk menciptakan hierarki visual.
-4.  **Palet Warna**:
-    *   **Latar Belakang**: Abu-abu tua/hitam pekat.
-    *   **Tombol Angka**: Abu-abu muda.
-    *   **Tombol Operator (Dasar & Lanjutan)**: Warna aksen utama (misalnya, oranye atau biru cerah) untuk membedakannya.
-    *   **Tombol Utilitas**: Warna aksen sekunder (misalnya, abu-abu muda) untuk konsistensi.
-5.  **Gaya Tombol**:
-    *   Bentuk tombol lingkaran atau persegi panjang yang sangat bulat agar sesuai dengan estetika modern.
-    *   Efek riak halus pada penekanan tombol untuk umpan balik visual instan.
-6.  **Ikonografi**: Menggunakan ikon yang jelas dan dapat dikenali secara universal untuk fungsi seperti backspace.
+Aplikasi ini mengikuti arsitektur berlapis untuk memastikan pemisahan masalah yang jelas, testabilitas, dan skalabilitas.
 
-## Rencana Implementasi Saat Ini
+- `lib/`
+  - `main.dart`: Titik masuk aplikasi, inisialisasi, dan konfigurasi tema.
+  - `logic/`
+    - `calculator_logic.dart`: **(Otak)** Kelas `Calculator` inti yang menangani semua logika bisnis, perhitungan, dan manajemen state internal. Sepenuhnya terpisah dari UI.
+  - `providers/`
+    - `theme_provider.dart`: Mengelola state tema aplikasi (terang, gelap, sistem) menggunakan `ChangeNotifier`.
+  - `ui/`
+    - `calculator_home_page.dart`: Halaman utama UI, hanya bertanggung jawab untuk menampilkan state dari `Calculator` dan meneruskan input pengguna.
+    - `widgets/`
+      - `calculator_button.dart`: Widget tombol yang dapat digunakan kembali dan dapat disesuaikan untuk keypad kalkulator.
 
-1.  **Tambahkan Dependensi**: Tambahkan `google_fonts` untuk tipografi kustom dan `math_expressions` untuk menangani evaluasi ekspresi matematika yang kompleks dengan aman.
-2.  **Struktur Aplikasi**: Ganti kode boilerplate di `lib/main.dart` dengan struktur aplikasi kalkulator, termasuk `HomePage` utama.
-3.  **Bangun UI**:
-    *   Implementasikan area tampilan di bagian atas.
-    *   Buat widget `CalculatorButton` kustom yang dapat digunakan kembali untuk konsistensi dan pemeliharaan yang mudah.
-    *   Susun tombol dalam tata letak grid.
-4.  **Terapkan Logika**:
-    *   Kembangkan fungsi `buttonPressed` untuk menangani semua input tombol.
-    *   Gunakan `math_expressions` untuk mengurai dan mengevaluasi string ekspresi saat tombol "=" ditekan.
-    *   Terapkan logika untuk fungsi utilitas seperti 'C' dan '⌫'.
-5.  **Gaya & Poles**: Terapkan skema warna, font, dan penspasian yang ditentukan untuk mencapai estetika modern yang diinginkan.
+## 3. Fitur & Fungsionalitas
+
+### Fungsionalitas Inti
+
+- [x] **Operasi Aritmatika Dasar**: Penambahan (`+`), Pengurangan (`-`), Perkalian (`×`), Pembagian (`÷`).
+- [x] **Tombol Angka**: Input angka dari 0 hingga 9.
+- [x] **Input Desimal**: Tombol titik (`.`) untuk angka desimal.
+- [x] **Tombol Hapus (Clear - 'C')**: Mengatur ulang ekspresi dan hasil saat ini ke keadaan awal.
+- [x] **Tombol Sama Dengan ('=')**: Mengevaluasi ekspresi matematika saat ini dan menampilkan hasilnya.
+- [x] **Tampilan Ganda**: Menampilkan ekspresi yang sedang diketik dan hasil perhitungan secara bersamaan.
+- [x] **Penanganan Operator Berurutan**: Mengganti operator sebelumnya jika yang baru dimasukkan (misalnya, `5 * - + 3` menjadi `5 + 3`).
+
+### Fungsionalitas Lanjutan
+
+- [x] **Perhitungan Persentase ('%')**: Mengubah angka saat ini menjadi nilai persennya (membaginya dengan 100).
+- [x] **Pembalikan Tanda ('+/-')**: Mengubah tanda angka yang sedang dimasukkan.
+- [x] **Backspace ('⌫')**: Menghapus karakter terakhir dari ekspresi.
+
+## 4. Desain & Pengalaman Pengguna (UI/UX)
+
+### Tema & Gaya
+
+- [x] **Tema Dinamis**: Dukungan penuh untuk mode Terang dan Gelap, ditambah opsi untuk sinkronisasi dengan tema sistem.
+- [x] **Kontrol Tema**: Tombol di `AppBar` memungkinkan pengguna untuk beralih mode tema dengan mudah.
+- [x] **Palet Warna Modern (Material 3)**: Menggunakan `ColorScheme.fromSeed` untuk menghasilkan palet warna yang harmonis untuk mode terang dan gelap, dengan warna dasar `Colors.blueAccent`.
+- [x] **Tipografi Kustom**: Memanfaatkan `google_fonts`:
+  - **Orbitron**: Digunakan untuk teks tampilan hasil yang besar, memberikan nuansa digital seperti kalkulator.
+  - **Roboto Mono**: Digunakan untuk tombol dan ekspresi, memastikan keterbacaan dan tampilan dengan lebar tetap.
+
+### Tata Letak & Komponen
+
+- [x] **Tata Letak Responsif**: Menggunakan `Expanded` dan `FittedBox` untuk memastikan kalkulator beradaptasi dengan baik pada berbagai ukuran layar.
+- [x] **Tombol Berkode Warna**: Tombol dibedakan secara visual berdasarkan fungsinya:
+  - **Operator (`+`, `-`, `×`, `÷`, `=`)**: Warna primer tema.
+  - **Fungsi Khusus (`C`)**: Warna sekunder tema.
+  - **Angka & Lainnya**: Warna `surfaceContainerHighest` yang netral.
+- [x] **Tampilan Hasil yang Jelas**: Tampilan dibagi menjadi dua bagian: ekspresi yang lebih kecil di atas dan hasil akhir yang besar dan tebal di bawah untuk keterbacaan yang optimal.
+
+## 5. Rencana Perubahan Saat Ini (Selesai)
+
+**Tujuan:** Memperbaiki pengawasan kecil di UI di mana tombol '√' salah ditampilkan alih-alih tombol backspace '⌫'.
+
+**Langkah-langkah:**
+
+1.  **[SELESAI] Modifikasi `lib/ui/calculator_home_page.dart`**: Mengidentifikasi `CalculatorButton` dengan teks '√'.
+2.  **[SELESAI] Ganti Teks/Ikon**: Mengubah properti `text` dari widget tersebut dari `'√'` menjadi `'⌫'`.
+3.  **[SELESAI] Verifikasi Fungsionalitas**: Memastikan bahwa menekan tombol baru memicu fungsi `_backspace` yang sudah ada di `calculator_logic.dart`.
+4.  **[SELESAI] Perbarui Blueprint**: Memperbarui dokumen ini untuk mencerminkan bahwa fitur backspace sekarang dapat diakses melalui UI.
